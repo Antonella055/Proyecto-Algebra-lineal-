@@ -36,8 +36,8 @@ class JacobiGUI:
         main_frame.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
         
         # Título de la aplicación
-        title_label = ttk.Label(main_frame, text="METODO DE JACOBI", 
-                               font=('Arial', 18, 'bold'), foreground='#2c3e50')
+        title_label = ttk.Label(main_frame, text="MÉTODO DE JACOBI", 
+                                font=('Arial', 18, 'bold'), foreground='#2c3e50')
         title_label.grid(row=0, column=0, columnspan=3, pady=(0, 20))
         
         # Frame de configuración para seleccionar tamaño y método de entrada
@@ -48,7 +48,7 @@ class JacobiGUI:
         ttk.Label(config_frame, text="Número de ecuaciones:").grid(row=0, column=0, padx=5, sticky=tk.W)
         self.size_var = tk.StringVar(value="3")
         size_combo = ttk.Combobox(config_frame, textvariable=self.size_var, 
-                                 values=["3", "4", "5"], state="readonly", width=8)
+                                values=["3", "4", "5"], state="readonly", width=8)
         size_combo.grid(row=0, column=1, padx=5, sticky=tk.W)
         
         # Selector de método de entrada (Aleatorio o Manual)
@@ -57,29 +57,29 @@ class JacobiGUI:
         
         # Botones de opción para seleccionar el método de entrada
         ttk.Radiobutton(config_frame, text="Aleatorio", 
-                       variable=self.method_var, value="random").grid(row=0, column=3, padx=5, sticky=tk.W)
+                    variable=self.method_var, value="random").grid(row=0, column=3, padx=5, sticky=tk.W)
         ttk.Radiobutton(config_frame, text="Manual", 
-                       variable=self.method_var, value="manual").grid(row=0, column=4, padx=5, sticky=tk.W)               
+                    variable=self.method_var, value="manual").grid(row=0, column=4, padx=5, sticky=tk.W)               
         
         # Botón para aplicar la configuración seleccionada
         ttk.Button(config_frame, text="Aplicar Configuración", 
-                  command=self.setup_system).grid(row=0, column=5, padx=20, sticky=tk.W)
+        command=self.setup_system).grid(row=0, column=5, padx=20, sticky=tk.W)
         
         # Frames que se mostrarán condicionalmente según el método seleccionado
         self.manual_frame = ttk.LabelFrame(main_frame, text="Ingreso de Coeficientes - Matriz A", padding="10")
-        self.b_frame = ttk.LabelFrame(main_frame, text="Terminos Independientes - Vector b", padding="10")
+        self.b_frame = ttk.LabelFrame(main_frame, text="Términos Independientes - Vector b", padding="10")
         
         # Frame para botones de acción principales
         action_frame = ttk.Frame(main_frame)
         action_frame.grid(row=4, column=0, columnspan=3, pady=15)
         
         # Botón para ejecutar el método de Jacobi con la configuración actual
-        ttk.Button(action_frame, text="Ejecutar Metodo de Jacobi", 
-                  command=self.run_jacobi).grid(row=0, column=0, padx=10)
+        ttk.Button(action_frame, text="Ejecutar Método de Jacobi", 
+        command=self.run_jacobi).grid(row=0, column=0, padx=10)
         
         # Botón para limpiar todos los campos y resultados
         ttk.Button(action_frame, text="Limpiar Todo", 
-                  command=self.clear_all).grid(row=0, column=1, padx=10)
+        command=self.clear_all).grid(row=0, column=1, padx=10)
 
         # Área de resultados donde se muestra el proceso y solución
         results_frame = ttk.LabelFrame(main_frame, text="Proceso y Resultados", padding="10")
@@ -87,7 +87,7 @@ class JacobiGUI:
         
         # Widget de texto con scroll para mostrar iteraciones y resultados
         self.results_text = scrolledtext.ScrolledText(results_frame, width=85, height=20, 
-                                                     font=('Consolas', 10))
+        font=('Consolas', 10))
         self.results_text.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
         
         # Configuración de expansión para responsive design
@@ -329,7 +329,7 @@ class JacobiGUI:
             
             # Mostrar solución final
             self.results_text.insert(tk.END, "\n" + "=" * 60 + "\n")
-            self.results_text.insert(tk.END, "SOLUCION FINAL:\n\n")
+            self.results_text.insert(tk.END, "SOLUCIÓN FINAL:\n\n")
             for i, val in enumerate(solution):
                 self.results_text.insert(tk.END, f"   x{i+1} = {val:12.8f}\n")
                 
@@ -396,7 +396,7 @@ class JacobiGUI:
                 break
             elif iteration == max_iterations - 1:
                 self.results_text.insert(tk.END, "-" * 70 + "\n")
-                self.results_text.insert(tk.END, f"Maximo de iteraciones alcanzado ({max_iterations})\n")
+                self.results_text.insert(tk.END, f"Máximo de iteraciones alcanzado ({max_iterations})\n")
         
         return x
     
